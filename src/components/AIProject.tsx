@@ -8,19 +8,31 @@ const AI_PROJECTS = [
     desc: 'An AI-powered wall of fame for social proof — curated, beautiful, and ready to embed.',
     img: '/images/promotewall-cover.png',
     href: 'https://promotewall.lol/',
-    cta: 'View case study',
+    cta: 'View live project',
     external: false,
     meta: 'Live product',
   },
   {
     id: 'ai-placeholder',
-    title: 'Coming soon',
-    desc: 'Another AI project in progress. Details available upon request.',
+    title: 'Numerology — Name Correction App',
+    desc: 'Explore how names map to numerological values, with tools for name analysis and correction.',
     img: null,
-    href: 'mailto:parasbhatnagar33@gmail.com',
-    cta: 'Get in touch',
-    external: true,
-    meta: 'In development',
+    href: '',
+    cta: '',
+    external: false,
+    meta: '',
+    status: 'Contact to view project',
+  },
+  {
+    id: 'dumbcharades',
+    title: 'Dumbcharades 2.0',
+    desc: 'A mobile party game built to be played with friends. Guess the word, beat the clock, and keep the energy going.',
+    img: null,
+    href: '',
+    cta: '',
+    external: false,
+    meta: '',
+    status: 'Contact to view project',
   },
 ];
 
@@ -115,7 +127,16 @@ export function AIProject() {
                 )}
               </div>
               <p className="proj-card__desc" style={{ marginBottom: 12 }}>{p.desc}</p>
-              {p.external ? (
+              {(p as any).status ? (
+                <span style={{
+                  fontSize: '0.75rem',
+                  fontWeight: 500,
+                  color: 'var(--text-tertiary)',
+                  letterSpacing: '0.01em',
+                  display: 'inline-block',
+                  marginTop: 0,
+                }}>{(p as any).status}</span>
+              ) : p.external ? (
                 <a
                   href={p.href}
                   className="card-link"

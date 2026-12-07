@@ -37,6 +37,13 @@ function SocialIcon({ type }: { type: string }) {
   }
 }
 
+const SOCIAL_TOOLTIPS: Record<string, { label: string; cursive?: boolean }> = {
+  linkedin:  { label: 'Most active' },
+  youtube:   { label: 'Gaming corner', cursive: true },
+  instagram: { label: 'Moderately active' },
+  x:         { label: 'Less active' },
+};
+
 export function AboutSection() {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -81,10 +88,7 @@ export function AboutSection() {
               lineHeight: 1.8,
               marginTop: 20,
             }}>
-              Grew up in Jaipur — surrounded by culture and a lot of computer
-              games. Not just playing, but noticing: how actions triggered
-              outcomes, how people connected through early platforms like Orkut,
-              how WhatsApp made it all feel obvious.
+              I grew up in Jaipur, surrounded by culture and computer games. I was fascinated not just by playing them, but by understanding how things worked — how actions led to outcomes, how people connected through platforms like Orkut, and how WhatsApp made communication feel effortless.
             </p>
             <p style={{
               fontSize: '0.9375rem',
@@ -92,11 +96,7 @@ export function AboutSection() {
               lineHeight: 1.8,
               marginTop: 12,
             }}>
-              That curiosity about how things work eventually became product
-              design. I've spent 12 years helping teams bring clarity to complex
-              problems — across systems, strategy, and craft. I believe good
-              design is often unnoticeable. If you notice it, something's
-              probably off.
+              That curiosity eventually led me to product design. Over the past 12 years, I've worked with teams to make complex problems easier to understand and solve — bringing together systems thinking, product strategy, and thoughtful design. I believe the best design often goes unnoticed. When you notice it, something probably isn't working as it should.
             </p>
             <p style={{
               fontSize: '0.9375rem',
@@ -104,7 +104,7 @@ export function AboutSection() {
               lineHeight: 1.8,
               marginTop: 12,
             }}>
-              Outside work: history, psychology, and still gaming.
+              Outside work: history, human psychology, and, of course, gaming.
             </p>
 
             {/* Stats row */}
@@ -156,34 +156,48 @@ export function AboutSection() {
 
             {/* Social icons */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 24 }}>
-              {ABOUT_SOCIALS.map(s => (
-                <a
-                  key={s.id}
-                  href={s.href}
-                  aria-label={s.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="about-social-btn"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: 44,
-                    height: 44,
-                    borderRadius: 9999,
-                    color: 'var(--text-secondary)',
-                    transition: 'color 150ms ease, background 150ms ease',
-                    textDecoration: 'none',
-                  }}
-                >
-                  <SocialIcon type={s.icon} />
-                </a>
-              ))}
+              {ABOUT_SOCIALS.map(s => {
+                const tip = SOCIAL_TOOLTIPS[s.id];
+                return (
+                  <div key={s.id} className="social-tip-wrap">
+                    <a
+                      href={s.href}
+                      aria-label={s.label}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="about-social-btn"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: 44,
+                        height: 44,
+                        borderRadius: 9999,
+                        color: 'var(--text-secondary)',
+                        transition: 'color 150ms ease, background 150ms ease',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <SocialIcon type={s.icon} />
+                    </a>
+                    {tip && (
+                      <span
+                        className="social-tip"
+                        style={tip.cursive ? { fontStyle: 'italic' } : undefined}
+                      >
+                        {tip.label}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
           {/* Right: video */}
-          <div className="about-video-col" style={{ flexShrink: 0 }}>
+          <div className="about-video-col">
+            {/* Desktop: fixed 208×348. Mobile: full-width, 16:9-ish via padding trick is not needed —
+                we let the VideoCard fill its container and constrain via CSS on the wrapper. */}
             <VideoCard width={208} height={348} />
           </div>
 
@@ -197,16 +211,68 @@ export function AboutSection() {
           gap: 56px;
           align-items: flex-start;
         }
+        .social-tip-wrap {
+          position: relative;
+          display: inline-flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .social-tip {
+          position: absolute;
+          bottom: calc(100% + 8px);
+          left: 50%;
+          transform: translateX(-50%);
+          white-space: nowrap;
+          max-width: 220px;
+          white-space: normal;
+          text-align: center;
+          background: var(--bg-surface, #fff);
+          border: 1px solid var(--border);
+          color: var(--text-secondary);
+          font-size: 0.6875rem;
+          line-height: 1.4;
+          padding: 6px 10px;
+          border-radius: 8px;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 150ms ease, transform 150ms ease;
+          transform: translateX(-50%) translateY(4px);
+          z-index: 10;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .social-tip-wrap:hover .social-tip,
+        .social-tip-wrap:focus-within .social-tip {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
         .about-social-btn:hover {
           color: var(--accent) !important;
           background: var(--accent-soft) !important;
         }
         @media (max-width: 680px) {
+          /* Single-column: bio first, then video, then social icons  */
           .about-grid {
             grid-template-columns: 1fr !important;
+            /* Reverse source order: video col was second in DOM so it naturally
+               falls below the bio col — no reordering needed.             */
+            gap: 24px !important;
           }
+
+          /* Video column: fluid width, preserve aspect ratio */
           .about-video-col {
-            display: none !important;
+            display: block !important;   /* ← was display:none — this was the bug */
+            width: 100%;
+          }
+          .about-video-col > div {
+            /* Override the fixed width/height from VideoCard props            */
+            width: 100% !important;
+            height: auto !important;
+            aspect-ratio: 9 / 16;
+            border-radius: 20px;
+          }
+          .about-video-col video {
+            width: 100% !important;
+            height: 100% !important;
           }
         }
       `}</style>

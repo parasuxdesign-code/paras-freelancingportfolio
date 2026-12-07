@@ -119,13 +119,20 @@ export function Work() {
       }}
     >
       <div className="container">
-        <div className="section-header">
+        <div className="section-header" style={{ marginBottom: 4 }}>
           <h2 className="section-title">Work</h2>
           <Link to="/work" className="section-link">
             View all
             <span className="icon" aria-hidden="true" style={{ fontSize: 16 }}>arrow_forward</span>
           </Link>
         </div>
+        <p style={{
+          fontSize: '0.875rem',
+          color: 'var(--text-secondary)',
+          lineHeight: 1.55,
+          marginTop: 0,
+          marginBottom: 28,
+        }}>The story behind the work, without making you read a novel.</p>
 
         {/* 2-col grid — className enables global mobile-collapse rule */}
         <div

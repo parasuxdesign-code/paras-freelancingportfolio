@@ -170,9 +170,35 @@ export function Hero() {
               marginTop: 0,
               marginBottom: 10,
               fontWeight: 400,
+              display: 'flex',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 0,
             }}>
-              <span style={{ color: 'var(--accent)', marginRight: 6 }}>●</span>
-              Currently designing at Pangea
+              <span style={{ color: 'var(--accent)', marginRight: 8 }}>●</span>
+              <a
+                href="https://apps.apple.com/in/app/pangea-share-plans-recs/id1592449564"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-status-link"
+              >
+                Currently designing at Pangea
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2.5 9.5 9.5 2.5M4.5 2.5h5v5"/>
+                </svg>
+              </a>
+              <span style={{ margin: '0 7px', color: 'var(--text-tertiary)', userSelect: 'none' }}>·</span>
+              <a
+                href="https://zeroshit.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-status-link"
+              >
+                Founder at ZeroShit
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2.5 9.5 9.5 2.5M4.5 2.5h5v5"/>
+                </svg>
+              </a>
             </p>
 
             {/* Previously row */}

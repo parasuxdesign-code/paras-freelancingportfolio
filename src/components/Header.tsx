@@ -116,7 +116,8 @@ export function Header() {
               whiteSpace: 'nowrap',
             }}
           >
-            Paras Bhatnagar
+            <span className="wordmark-full">Paras Bhatnagar</span>
+            <span className="wordmark-short">PB</span>
           </Link>
 
           {/* Nav links */}
@@ -192,6 +193,27 @@ export function Header() {
         .nav-link:not(.nav-link--active):hover {
           background: var(--bg-subtle) !important;
           color: var(--text-primary) !important;
+        }
+
+        /* Desktop: show full name, hide short */
+        .wordmark-short { display: none; }
+        .wordmark-full  { display: inline; }
+
+        /* Mobile nav — compact layout, "PB" wordmark */
+        @media (max-width: 600px) {
+          .wordmark-full  { display: none; }
+          .wordmark-short { display: inline; }
+
+          /* Tighten pill padding */
+          nav[aria-label="Main navigation"] {
+            padding: 4px 4px 4px 12px !important;
+          }
+
+          /* Smaller nav links */
+          .nav-link {
+            padding: 5px 9px !important;
+            font-size: 0.75rem !important;
+          }
         }
       `}</style>
     </>
