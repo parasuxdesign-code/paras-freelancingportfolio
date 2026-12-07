@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Rounded square background — warm off-white, consistent in light and dark -->
+  <rect width="32" height="32" rx="7" fill="#F5F2EE"/>
+  <!-- Bold capital P — orange accent #D4693A -->
+  <rect x="8" y="7" width="4" height="18" rx="1.5" fill="#D4693A"/>
+  <path d="M11 7 h5.5 a5.5 5.5 0 0 1 0 11 H11 Z" fill="#D4693A"/>
+  <path d="M12.5 9.5 h3.8 a3 3 0 0 1 0 6 H12.5 Z" fill="#F5F2EE"/>
+</svg>

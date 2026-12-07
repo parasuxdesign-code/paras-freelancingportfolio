@@ -17,6 +17,7 @@ import { AristotleCase } from './pages/work/AristotleCase';
 import { PangeaCase } from './pages/work/PangeaCase';
 import { PromotewallCase } from './pages/work/PromotewallCase';
 import { WaveDivider } from './components/WaveDivider';
+import { WhatPeopleSay } from './components/WhatPeopleSay';
 import './styles/case-study.css';
 
 function HomePage() {
@@ -37,6 +38,8 @@ function HomePage() {
           <Work />
           <WaveDivider />
           <AIProject />
+          <WaveDivider />
+          <WhatPeopleSay />
           <ContactSection />
         </main>
       </div>

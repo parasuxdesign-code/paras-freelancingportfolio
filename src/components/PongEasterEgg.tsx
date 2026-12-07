@@ -96,6 +96,7 @@ function pill(
 export function PongEasterEgg() {
   const [playing,  setPlaying]  = useState(false);
   const [hovered,  setHovered]  = useState(false);
+  const [closing,  setClosing]  = useState(false); // true during collapse animation
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gsRef     = useRef<GS | null>(null);
@@ -319,8 +320,13 @@ export function PongEasterEgg() {
   const deactivate = useCallback(() => {
     stopLoop();
     gsRef.current = null;
-    setPlaying(false);
-    setHovered(false);
+    setClosing(true);
+    // Let the collapse transition finish (200ms) then flip to idle
+    setTimeout(() => {
+      setPlaying(false);
+      setClosing(false);
+      setHovered(false);
+    }, 220);
   }, [stopLoop]);
 
   /* ── Effect: boot loop when playing ───────────────────────────────── */
@@ -388,7 +394,17 @@ export function PongEasterEgg() {
   /* ── Render ─────────────────────────────────────────────────────────── */
   if (playing) {
     return (
-      <div style={{ position: 'relative', width: '100%' }}>
+      <div
+        style={{
+          overflow: 'hidden',
+          /* Expand on mount, collapse when closing is set */
+          maxHeight: closing ? 0 : GAME_H + 16,
+          opacity:   closing ? 0 : 1,
+          transition: closing
+            ? 'max-height 200ms ease, opacity 180ms ease'
+            : 'max-height 220ms ease, opacity 200ms ease',
+        }}
+      >
         <canvas
           ref={canvasRef}
           onClick={onCanvasClick}
@@ -466,8 +482,8 @@ export function PongEasterEgg() {
           color: 'var(--text-secondary)',
           whiteSpace: 'nowrap',
           pointerEvents: 'none',
-          opacity: hovered ? 1 : 0,
-          transition: 'opacity 180ms ease',
+          opacity: 1,
+          transition: 'opacity 200ms ease',
         }}
       >
         Play a round

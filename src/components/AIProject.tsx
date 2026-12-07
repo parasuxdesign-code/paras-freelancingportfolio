@@ -16,23 +16,23 @@ const AI_PROJECTS = [
     id: 'ai-placeholder',
     title: 'Numerology — Name Correction App',
     desc: 'Explore how names map to numerological values, with tools for name analysis and correction.',
-    img: null,
+    img: '/images/numerology-cover.png',
     href: '',
     cta: '',
     external: false,
     meta: '',
-    status: 'Contact to view project',
+    status: 'contact',
   },
   {
     id: 'dumbcharades',
     title: 'Dumbcharades 2.0',
     desc: 'A mobile party game built to be played with friends. Guess the word, beat the clock, and keep the energy going.',
-    img: null,
+    img: '/images/dumb-charades-cover.png',
     href: '',
     cta: '',
     external: false,
     meta: '',
-    status: 'Contact to view project',
+    status: 'contact',
   },
 ];
 
@@ -127,15 +127,19 @@ export function AIProject() {
                 )}
               </div>
               <p className="proj-card__desc" style={{ marginBottom: 12 }}>{p.desc}</p>
-              {(p as any).status ? (
-                <span style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 500,
-                  color: 'var(--text-tertiary)',
-                  letterSpacing: '0.01em',
-                  display: 'inline-block',
-                  marginTop: 0,
-                }}>{(p as any).status}</span>
+              {(p as any).status === 'contact' ? (
+                <a
+                  href="#contact"
+                  className="card-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const el = document.getElementById('contact');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                >
+                  Contact
+                  <span className="icon" aria-hidden="true" style={{ fontSize: 15 }}>arrow_forward</span>
+                </a>
               ) : p.external ? (
                 <a
                   href={p.href}

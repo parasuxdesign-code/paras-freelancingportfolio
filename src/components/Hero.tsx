@@ -210,7 +210,8 @@ export function Hero() {
               rowGap: 8,
             }}>
               <span style={{
-                fontSize: '0.9375rem',
+                fontSize: '0.8125rem',
+                fontWeight: 500,
                 color: 'var(--text-tertiary)',
                 marginRight: 12,
               }}>
@@ -223,7 +224,7 @@ export function Hero() {
                     <span
                       aria-hidden="true"
                       style={{
-                        fontSize: '0.75rem',
+                        fontSize: '0.8125rem',
                         color: 'var(--text-tertiary)',
                         marginLeft: 8,
                         marginRight: 8,
@@ -259,9 +260,9 @@ export function Hero() {
                       }
                     </div>
                     <span style={{
-                      fontSize: '0.9375rem',
+                      fontSize: '0.8125rem',
                       color: 'var(--text-secondary)',
-                      fontWeight: 400,
+                      fontWeight: 500,
                     }}>
                       {SHORT_NAMES[entry.company] ?? entry.company}
                     </span>
@@ -272,7 +273,7 @@ export function Hero() {
               <span
                 aria-hidden="true"
                 style={{
-                  fontSize: '0.9375rem',
+                  fontSize: '0.8125rem',
                   color: 'var(--text-tertiary)',
                   marginLeft: 8,
                   marginRight: 8,
@@ -282,9 +283,9 @@ export function Hero() {
                 ·
               </span>
               <span style={{
-                fontSize: '0.9375rem',
+                fontSize: '0.8125rem',
                 color: 'var(--text-tertiary)',
-                fontWeight: 400,
+                fontWeight: 500,
               }}>
                 More
               </span>
@@ -295,7 +296,7 @@ export function Hero() {
 
           {/* Right: Rubik's cube — floats directly on hero background */}
           <div className="hero-cube" style={{ flexShrink: 0, width: 210, display: 'flex', justifyContent: 'center' }}>
-            <div style={{ transform: 'scale(1.3)', transformOrigin: 'top center' }}>
+            <div style={{ transform: 'scale(1.45)', transformOrigin: 'top center' }}>
               <HeroCube />
             </div>
           </div>
