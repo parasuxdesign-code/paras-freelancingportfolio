@@ -35,7 +35,7 @@ export function VideoCard({ width = 160, height = 268 }: { width?: number; heigh
     >
       <video
         ref={videoRef}
-        src="/videos/intro.mp4"
+        src="https://assets.parasuxdesign.in/intro.mp4"
         loop
         playsInline
         style={{
