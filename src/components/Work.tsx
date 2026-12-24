@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const PROJECTS = [
+export const PROJECTS = [
+  {
+    id: 'aristotle',
+    title: 'Aristotle',
+    desc: 'Rethinking how theories are built.',
+    img: '/images/work-03.png',
+    href: '/work/aristotle',
+    tags: ['Edtech', 'B2B'],
+  },
   {
     id: 'pangea',
     title: 'Pangea Design System',
@@ -13,35 +21,27 @@ const PROJECTS = [
   },
   {
     id: 'tol',
-    title: 'Iccera Invest',
-    desc: 'Making European institutional investing easier to understand and easier to act on.',
+    title: 'Iccrea Invest',
+    desc: 'Helping retail banking customers understand their investments and trade on their own.',
     img: '/images/tol-cover.png',
     href: '/work/tol',
-    tags: ['Fintech', 'B2B'],
-  },
-  {
-    id: 'aristotle',
-    title: 'Aristotle',
-    desc: 'Rethinking how theories are built.',
-    img: '/images/work-03.png',
-    href: '/work/aristotle',
-    tags: ['Edtech', 'B2B'],
+    tags: ['Fintech', 'B2C'],
   },
   {
     id: 'connectx',
     title: 'NovaWorks (ConnectX)',
-    desc: 'Building a scalable product experience for modern banking — from product strategy to design system.',
+    desc: 'Making employee recognition easier to find, give and share.',
     img: '/images/cx-thumbnail.png',
     href: '/work/connectx',
-    tags: ['HRMS', 'B2C'],
+    tags: ['Enterprise SaaS', 'Employee experience'],
   },
   {
     id: 'veggie-grill',
     title: 'Veggie Grill',
-    desc: 'Redesigning the digital ordering and loyalty experience for a fast-growing restaurant brand.',
+    desc: 'Turning a shared app framework into a branded ordering and loyalty app.',
     img: '/images/vg-thumbnail.png',
     href: '/work/veggie-grill',
-    tags: ['Restaurant tech', 'Loyalty', 'B2B'],
+    tags: ['Restaurant tech', 'Loyalty', 'B2C'],
   },
   ];
 

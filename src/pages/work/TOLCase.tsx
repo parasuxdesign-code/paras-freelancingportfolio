@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import '../../styles/vg-case.css';
 
 /* ─────────────────────────────────────────────────────────────────────────
-   App-screen carousel — Iccera Invest (TOL) case study.
+   App-screen carousel — Iccrea Invest (TOL) case study.
 
    To add, remove, or reorder screenshots, edit TOL_SCREENS below.
    Each entry is a { src, alt } pair where src is the public path
@@ -158,7 +158,7 @@ function TolCarousel({ screens }: { screens: TolScreen[] }) {
           gap: `${GAP}px`,
         }}
         onTransitionEnd={handleTransitionEnd}
-        aria-label="Iccera Invest app screens"
+        aria-label="Iccrea Invest app screens"
         role="region"
       >
         {display.map((screen, i) => (
@@ -177,7 +177,7 @@ function TolCarousel({ screens }: { screens: TolScreen[] }) {
               />
             ) : (
               <div className="vg-carousel__placeholder">
-                <span>{screen.alt || 'Iccera Invest screen'}</span>
+                <span>{screen.alt || 'Iccrea Invest screen'}</span>
               </div>
             )}
           </div>
@@ -202,7 +202,7 @@ function TolCarousel({ screens }: { screens: TolScreen[] }) {
 
 export function TOLCase() {
   useEffect(() => {
-    document.title = 'TOL — Iccera Invest · Paras Bhatnagar';
+    document.title = 'TOL — Iccrea Invest · Paras Bhatnagar';
     window.scrollTo(0, 0);
   }, []);
 
@@ -219,7 +219,7 @@ export function TOLCase() {
           </div>
           <h1 className="cs-hero__title">Making investing more accessible through thoughtful product design.</h1>
           <p className="cs-hero__subtitle">
-            Designing Iccera Invest — a digital investing experience that helps retail banking customers
+            Designing Iccrea Invest — a digital investing experience that helps retail banking customers
             explore financial markets, understand their investments, and trade independently.
           </p>
           <div className="cs-hero__details">
@@ -248,7 +248,7 @@ export function TOLCase() {
         <div className="container">
           <img
             src="/images/tol-cover.png"
-            alt="Iccera Invest — Gruppo BCC trading app on iPhone, showing portfolio balance and watchlist"
+            alt="Iccrea Invest — trading app on iPhone, showing portfolio balance and watchlist"
             className="cs-cover__img"
             loading="eager"
           />
@@ -264,7 +264,7 @@ export function TOLCase() {
             <div className="vg-prose">
               <span className="vg-kicker">Overview</span>
               <p>
-                Iccera Invest is a digital investing experience designed to help retail banking
+                Iccrea Invest is a digital investing experience designed to help retail banking
                 customers explore financial markets, understand their investments, and trade
                 independently. The project aimed to support the bank's ambition to increase
                 investment awareness and make self-service investing more approachable.
@@ -339,7 +339,7 @@ export function TOLCase() {
 
               <img
                 src="/images/tol-establishing-context.png"
-                alt="Research board showing proto-personas and competitive analysis for Iccera Invest"
+                alt="Research board showing proto-personas and competitive analysis for Iccrea Invest"
                 className="vg-img vg-img--rounded"
                 loading="lazy"
                 style={{ marginTop: 'clamp(32px, 4vw, 48px)' }}
@@ -361,7 +361,7 @@ export function TOLCase() {
 
               <img
                 src="/images/tol-accessibility.png"
-                alt="WCAG accessibility checklist spreadsheet used during the Iccera Invest design process"
+                alt="WCAG accessibility checklist spreadsheet used during the Iccrea Invest design process"
                 className="vg-img vg-img--rounded"
                 loading="lazy"
                 style={{ marginTop: 'clamp(32px, 4vw, 48px)' }}
@@ -409,7 +409,7 @@ export function TOLCase() {
             <div className="vg-prose">
               <span className="vg-kicker">Current status</span>
               <p>
-                The designs have been shared, and Iccera Invest remains in development. The work
+                The designs have been shared, and Iccrea Invest remains in development. The work
                 establishes the UX and visual direction for a digital investment experience focused
                 on clarity, accessibility, and independent customer use.
               </p>

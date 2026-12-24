@@ -5,6 +5,8 @@
   "name": "paras-freelancingportfolio",
   "compatibility_date": "2026-09-01",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Serve index.html for app routes, so /work/... links open directly.
+    "not_found_handling": "single-page-application"
   }
 }

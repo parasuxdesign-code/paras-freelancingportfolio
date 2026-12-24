@@ -1,41 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-
-const projects = [
-  {
-    id: 'connectx',
-    title: 'ConnectX',
-    desc: 'Redesigned the core banking product experience — from product strategy to design system.',
-    image: '/images/hero-connectx.png',
-    tags: ['Fintech', 'Enterprise'],
-    href: '/work/connectx',
-  },
-  {
-    id: 'tol',
-    title: 'TOL — Trading Online',
-    desc: 'Making European institutional investing easier to understand and easier to act on.',
-    image: '/images/work-09.png',
-    tags: ['Investment', 'SaaS'],
-    href: '/work/tol',
-  },
-  {
-    id: 'veggie-grill',
-    title: 'Veggie Grill',
-    desc: 'Redesigning the digital ordering and loyalty experience for a fast-growing restaurant brand.',
-    image: '/images/work-04.png',
-    tags: ['Consumer', 'Restaurant tech'],
-    href: '/work/veggie-grill',
-  },
-  {
-    id: 'pangea',
-    title: 'Pangea',
-    desc: 'A more human way to communicate across languages — AI-powered and built for real people.',
-    image: '/images/work-02.png',
-    tags: ['AI', 'Consumer'],
-    href: '/work/pangea',
-  },
-];
+import { PROJECTS } from '../components/Work';
 
 export function WorkPage() {
   return (
@@ -70,7 +36,7 @@ export function WorkPage() {
               gap: '48px 24px',
             }}
           >
-            {projects.map(proj => (
+            {PROJECTS.map(proj => (
               <Link
                 key={proj.id}
                 to={proj.href}
@@ -79,7 +45,7 @@ export function WorkPage() {
               >
                 <div className="proj-card__img-wrap">
                   <img
-                    src={proj.image}
+                    src={proj.img}
                     alt={proj.title}
                     loading="lazy"
                   />

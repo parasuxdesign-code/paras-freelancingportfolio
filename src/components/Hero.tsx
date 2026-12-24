@@ -318,7 +318,7 @@ export function Hero() {
         }
         @media (max-width: 600px) {
           .hero-grid { grid-template-columns: 1fr !important; }
-          .hero-cube { display: none !important; }
+          .hero-cube { display: flex !important; justify-content: center; transform: scale(0.72); transform-origin: center top; margin-top: -24px; margin-bottom: -32px; }
         }
       `}</style>
     </section>
