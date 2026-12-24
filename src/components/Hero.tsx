@@ -48,7 +48,7 @@ function useTypingAnimation(enabled: boolean) {
   return { text, showCursor: phase !== 'holding' };
 }
 
-const TAGS = ['Product design', '0 → 1', 'Design + code'];
+const TAGS = ['Product design', '0 → 1', 'Design + code', 'HTML, CSS & JavaScript'];
 
 const PREVIOUSLY = WORK_ENTRIES.filter(e => ['ion', 'punchh', 'compunnel'].includes(e.id));
 
@@ -131,7 +131,7 @@ export function Hero() {
               marginBottom: 0,
               maxWidth: 480,
             }}>
-              With 12+ years in product design, I turn complex ideas into useful products — and use AI to take more of those ideas from concept to reality.
+              With 12+ years in UX and product design, I turn complex ideas into useful products — and use AI to take more of those ideas from concept to reality.
             </p>
 
             {/* Tag pills */}

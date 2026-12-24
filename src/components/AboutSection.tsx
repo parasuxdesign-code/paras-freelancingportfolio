@@ -96,7 +96,7 @@ export function AboutSection() {
               lineHeight: 1.8,
               marginTop: 12,
             }}>
-              That curiosity eventually led me to product design. Over the past 12 years, I've worked with teams to make complex problems easier to understand and solve — bringing together systems thinking, product strategy, and thoughtful design. I believe the best design often goes unnoticed. When you notice it, something probably isn't working as it should.
+              That curiosity eventually led me to product design. Over the past 12 years, I've worked with teams to make complex problems easier to understand and solve — bringing together systems thinking, product strategy, and thoughtful design. I start with the problem and stay involved until the product ships, and my understanding of HTML, CSS and JavaScript helps me work closely with engineers. I believe the best design often goes unnoticed. When you notice it, something probably isn't working as it should.
             </p>
             <p style={{
               fontSize: '0.9375rem',

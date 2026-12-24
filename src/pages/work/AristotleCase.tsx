@@ -307,7 +307,7 @@ export function AristotleCase() {
                 <li>Collaborated daily with faculty and the Product Owner to clarify academic concepts</li>
                 <li>Translated requirements into user flows, interaction models, and high-fidelity designs</li>
                 <li>Designed the visual theory-building canvas, node interactions, and AI copilot</li>
-                <li>Coordinated cross-functional collaboration and weekly feature releases</li>
+                <li>Managed weekly sprints with the Product Owner, coordinating the team through to feature releases</li>
               </ul>
             </div>
           </section>
