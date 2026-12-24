@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Intro } from './components/Intro';
 import { Header } from './components/Header';
@@ -22,6 +22,10 @@ import './styles/case-study.css';
 
 function HomePage() {
   const [introComplete, setIntroComplete] = useState(false);
+
+  useEffect(() => {
+    document.title = 'Paras Bhatnagar – Lead UX & Product Designer';
+  }, []);
 
   return (
     <>

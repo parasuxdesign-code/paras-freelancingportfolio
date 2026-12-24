@@ -1,9 +1,14 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { PROJECTS } from '../components/Work';
 
 export function WorkPage() {
+  useEffect(() => {
+    document.title = 'Work · Paras Bhatnagar';
+  }, []);
+
   return (
     <div className="site-content site-content--visible">
       <Header />
