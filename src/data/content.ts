@@ -275,8 +275,8 @@ export const WORK_ENTRIES: WorkEntry[] = [
     company: 'Pangea',
     logo: '/logos/pangea.jpg',
     role: 'Principal Product Designer',
-    period: 'Apr 2026 – Present',
-    duration: '6 mos',
+    period: 'Mar 2026 – Nov 2026',
+    duration: '9 mos',
     color: '#059669',
   },
   {
@@ -284,8 +284,8 @@ export const WORK_ENTRIES: WorkEntry[] = [
     company: 'ION',
     logo: '/logos/ion.jpg',
     role: 'Lead Product Designer',
-    period: 'Oct 2019 – Mar 2026',
-    duration: '6 yrs 5 mos',
+    period: 'Dec 2019 – Mar 2026',
+    duration: '6 yrs 4 mos',
     color: '#D97706',
   },
   {
@@ -293,8 +293,8 @@ export const WORK_ENTRIES: WorkEntry[] = [
     company: 'Punchh',
     logo: '/logos/punchh.jpg',
     role: 'UX Designer',
-    period: '2018 – 2022',
-    duration: '4 yrs',
+    period: 'Jul 2017 – Dec 2019',
+    duration: '2 yrs 6 mos',
     color: '#DC2626',
   },
   {
@@ -302,8 +302,8 @@ export const WORK_ENTRIES: WorkEntry[] = [
     company: 'Compunnel Digital',
     logo: '/logos/compunnel.jpg',
     role: 'UI/UX Designer',
-    period: '2014 – 2018',
-    duration: '4 yrs',
+    period: 'Feb 2015 – Jun 2017',
+    duration: '2 yrs 5 mos',
     color: '#2563EB',
   },
 ];
