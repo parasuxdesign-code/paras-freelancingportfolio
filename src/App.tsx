@@ -33,9 +33,9 @@ function HomePage() {
         <main id="main" tabIndex={-1}>
           <Hero />
           <WaveDivider />
-          <AboutSection />
-          <WaveDivider />
           <Work />
+          <WaveDivider />
+          <AboutSection />
           <WaveDivider />
           <AIProject />
           <WaveDivider />

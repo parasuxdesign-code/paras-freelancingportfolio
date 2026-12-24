@@ -2,8 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const NAV = [
-  { label: 'About',   href: '#about',   section: 'about' },
   { label: 'Work',    href: '#work',    section: 'work' },
+  { label: 'About',   href: '#about',   section: 'about' },
   { label: 'AI',      href: '#ai',      section: 'ai' },
   { label: 'Contact', href: '#contact', section: 'contact' },
 ];
